@@ -17,7 +17,7 @@
   .wrap { max-width:880px; margin:0 auto; padding:32px 20px 64px; }
   header.hero {
     background:linear-gradient(135deg,#312e81,#4f46e5 55%,#0d9488);
-    color:#fff; border-radius:16px; padding:36px 32px; margin-bottom:28px;
+    color:#fff; border-radius:16px; padding:36px 32px; margin-bottom:20px;
   }
   header.hero .kicker { opacity:.85; font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
   header.hero h1 { margin:8px 0 10px; font-size:28px; line-height:1.2; }
@@ -26,6 +26,29 @@
   .pill { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25);
     border-radius:999px; padding:6px 12px; font-size:12px; }
   h2 { font-size:20px; margin:32px 0 12px; }
+  .lead {
+    background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+    border-radius:12px; padding:22px 24px; margin:0 0 16px;
+  }
+  .lead .kicker {
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); font-weight:650; margin:0 0 10px;
+  }
+  .lead p {
+    margin:0; font-size:21px; line-height:1.4; font-weight:650; letter-spacing:-.02em;
+    text-wrap:pretty;
+  }
+  .nowrap { white-space:nowrap; }
+  .also {
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 22px 10px; margin:0 0 8px;
+  }
+  .also h2 {
+    margin:0 0 10px; font-size:12px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.06em; font-weight:650;
+  }
+  .also ul { margin:0; padding:0 0 8px 1.15em; }
+  .also li { margin:0 0 8px; font-size:15px; }
   .story {
     background:var(--card); border:1px solid var(--line); border-radius:12px;
     padding:18px 20px; margin:14px 0;
@@ -49,7 +72,7 @@
   @media print {
     body { background:#fff; }
     .wrap { max-width:100%; padding:12px; }
-    .story, header.hero { break-inside:avoid; }
+    .story, header.hero, .lead, .also { break-inside:avoid; }
   }
 </style>
 </head>
@@ -58,7 +81,7 @@
   <header class="hero">
     <div class="kicker">Lead magnet sample · Pricewatch</div>
     <h1>Weekly SaaS Pricing Intel — Sample Issue #1</h1>
-    <p>Free tiers shrink, AI gets bundled, and legacy plans get retired. Plain-English packaging intel for founders, PMMs, and competitive enablement — not raw DOM noise.</p>
+    <p>Plain-English packaging intel for founders, PMMs, and competitive enablement — not raw DOM noise.</p>
     <div class="meta-row">
       <span class="pill">Week of 2026-10-27 to 2026-11-02</span>
       <span class="pill">26 products across Email Marketing, CRM, AI &amp; Dev Tools</span>
@@ -66,12 +89,22 @@
       <span class="pill">Baseline run: 20261102_005325</span>
     </div>
   </header>
+  
+  <section class="lead">
+    <div class="kicker">This week’s biggest change</div>
+    <p>Mailchimp is cutting its Free plan to 250 contacts and 500 monthly sends, effective <span class="nowrap">17 Feb 2026</span>.</p>
+  </section>
+  
+  <section class="also">
+    <h2>Also this week</h2>
+    <ul><li>Linear: Basic $8→$10, Business $14→$16; legacy Plus/Standard retiring</li><li>Notion: AI for Work bundled; Business list price now ~$20/user</li><li>Cursor: Credit/usage packaging replaces simple flat Pro story</li><li>OpenAI ChatGPT: Team → Business packaging; Pro stays premium individual</li></ul>
+  </section>
 
-  <h2>This week’s moves</h2>
+  <h2>The details</h2>
   
     <article class="story">
       <div class="story-meta"><span class="badge">limit_reduction</span><span class="cat">Email Marketing</span></div>
-      <h3>1. Mailchimp: </h3>
+      <h3>1. Mailchimp: Free plan cut to 250 contacts / 500 sends</h3>
       <p>Mailchimp’s Free marketing plan tightened to 250 contacts and 500 monthly sends, effective 17 Feb 2026 after a mid-January support/community heads-up. Live pricing page now leans hard on “Under 250 contacts? It’s free.” — a classic freemium gate raise that pushes early-stage senders onto Essentials/Standard sooner.</p>
       <p class="impact"><strong>Impact:</strong> High for bootstrapped newsletters and side projects still on Free. Competitor battlecards should refresh Brevo/MailerLite/Kit Free comparisons this week.</p>
       <details><summary>Citations</summary><ul><li>MailchimpSupport community note ~13 Jan 2026 describing the Free-plan reduction</li><li>https://mailchimp.com/pricing/marketing/ (live snapshot 2 Nov 2026 WAT)</li></ul></details>
@@ -91,18 +124,18 @@
       <details><summary>Citations</summary><ul><li>https://www.notion.com/blog/notion-ai-for-work</li><li>https://www.notion.com/pricing (live snapshot 2 Nov 2026 WAT)</li></ul></details>
     </article>
     <article class="story">
-      <div class="story-meta"><span class="badge">plan_rename_reposition</span><span class="cat">AI &amp; Dev Tools</span></div>
-      <h3>4. OpenAI ChatGPT: Team → Business packaging; Pro stays premium individual</h3>
-      <p>Through late Aug 2025, ChatGPT Team was repositioned toward a Business offering. Live page extract on 2 Nov 2026 lists Free / Plus / Pro / Business / Enterprise — Team as a named consumer plan is gone from the extract. Pro remains the high individual tier.</p>
-      <p class="impact"><strong>Impact:</strong> Medium for SMB AI buyers comparing seat SKUs; update “Team” references in decks to Business.</p>
-      <details><summary>Citations</summary><ul><li>https://openai.com/chatgpt/pricing/ (live snapshot 2 Nov 2026 WAT)</li><li>Aug 2025 Team→Business packaging coverage</li></ul></details>
-    </article>
-    <article class="story">
       <div class="story-meta"><span class="badge">packaging_model_shift</span><span class="cat">AI &amp; Dev Tools</span></div>
-      <h3>5. Cursor: Credit/usage packaging replaces simple flat Pro story</h3>
+      <h3>4. Cursor: Credit/usage packaging replaces simple flat Pro story</h3>
       <p>Cursor’s public pricing narrative moved from a simple Hobby/Pro/Business flat story toward Plus/Premium/Ultra-style usage tiers (live extract shows Plus ~$8 and higher Ultra-band signals). Teams/Enterprise remain for orgs. Competitors in AI coding assistants should watch credit burn messaging, not just sticker price.</p>
       <p class="impact"><strong>Impact:</strong> Medium for developer-tool PMMs; usage caps now matter as much as seat price.</p>
       <details><summary>Citations</summary><ul><li>https://cursor.com/pricing (live snapshot 2 Nov 2026 WAT)</li></ul></details>
+    </article>
+    <article class="story">
+      <div class="story-meta"><span class="badge">plan_rename_reposition</span><span class="cat">AI &amp; Dev Tools</span></div>
+      <h3>5. OpenAI ChatGPT: Team → Business packaging; Pro stays premium individual</h3>
+      <p>Through late Aug 2025, ChatGPT Team was repositioned toward a Business offering. Live page extract on 2 Nov 2026 lists Free / Plus / Pro / Business / Enterprise — Team as a named consumer plan is gone from the extract. Pro remains the high individual tier.</p>
+      <p class="impact"><strong>Impact:</strong> Medium for SMB AI buyers comparing seat SKUs; update “Team” references in decks to Business.</p>
+      <details><summary>Citations</summary><ul><li>https://openai.com/chatgpt/pricing/ (live snapshot 2 Nov 2026 WAT)</li><li>Aug 2025 Team→Business packaging coverage</li></ul></details>
     </article>
 
   <h2>Quiet / baseline only</h2>
